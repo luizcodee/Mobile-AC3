@@ -1,20 +1,29 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import ListaGastos from './screens/ListaGastos';
+import Formulario from './screens/Formulario';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
+  const [gastos, setGastos] = useState([]);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen
+          name="Lista"
+          options={{ title: 'Meus Gastos 💸' }}
+        >
+          {(props) => <ListaGastos {...props} route={{ ...props.route, params: { gastos, setGastos } }} />}
+        </Stack.Screen>
+        <Stack.Screen
+          name="Formulario"
+          component={Formulario}
+          options={{ title: 'Novo Gasto' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
